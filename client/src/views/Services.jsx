@@ -1,11 +1,9 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
 import { SERVICES } from '../data/services';
 
 export default function Services() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
     <>
       <PageBanner title="Our" highlight="Practice Areas" crumb="Services" />
@@ -30,7 +28,7 @@ export default function Services() {
                   <div className="sc-icon"><i className={s.icon} /></div>
                   <div className="sc-title">{s.title}</div>
                   <p className="sc-desc">{s.desc}</p>
-                  <Link to="/contact" className="sc-link">Consult now <i className="fas fa-arrow-right" /></Link>
+                  <Link href="/contact" className="sc-link">Consult now <i className="fas fa-arrow-right" /></Link>
                 </div>
               </Reveal>
             ))}
@@ -43,7 +41,7 @@ export default function Services() {
           <h2>Need Expert Legal Counsel?</h2>
           <p>Schedule a confidential consultation with our experienced legal team today.</p>
           <div className="cta-actions">
-            <Link to="/contact" className="btn btn-navy">Book a Consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></Link>
+            <Link href="/contact" className="btn btn-navy">Book a Consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></Link>
             <a href="tel:+237653332269" className="btn btn-white-o"><i className="fas fa-phone" /> Call Now</a>
           </div>
         </div>

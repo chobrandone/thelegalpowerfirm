@@ -18,4 +18,4 @@ export const FIRM = {
 export const WA_URL = `https://wa.me/${FIRM.whatsapp}?text=${encodeURIComponent('Hello, I would like to inquire about your legal services.')}`;
 
 // API base URL — in production point to your Node.js server
-export const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+export const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';

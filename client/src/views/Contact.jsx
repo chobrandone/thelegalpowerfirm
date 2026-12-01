@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
 import axios from 'axios';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
@@ -20,7 +22,6 @@ const INITIAL = { firstName:'', lastName:'', email:'', phone:'', company:'', ser
 export default function Contact() {
   const [form,    setForm]   = useState(INITIAL);
   const [status,  setStatus] = useState({ type:'', msg:'' }); // type: 'success'|'error'|'loading'
-  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const onChange = e => {
     const { name, value, type, checked } = e.target;

@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
 import PageBanner from '../components/PageBanner';
 import { FAQS } from '../data/faqs';
 import { FIRM } from '../data/config';
@@ -20,7 +22,6 @@ function FAQItem({ q, a, isOpen, onToggle }) {
 
 export default function FAQ() {
   const [openIdx, setOpenIdx] = useState(0);
-  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const toggle = (i) => setOpenIdx(prev => prev === i ? null : i);
   const left  = FAQS.slice(0, 6);
@@ -73,7 +74,7 @@ export default function FAQ() {
                     {FIRM.email}
                   </a>
                 </div>
-                <Link to="/contact" className="btn btn-gold" style={{ width: '100%', justifyContent: 'center' }}>
+                <Link href="/contact" className="btn btn-gold" style={{ width: '100%', justifyContent: 'center' }}>
                   Send Us a Message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </Link>
               </div>
@@ -87,7 +88,7 @@ export default function FAQ() {
           <h2>Didn&rsquo;t Find Your Answer?</h2>
           <p>Contact our team directly for personalised legal guidance tailored to your specific situation.</p>
           <div className="cta-actions">
-            <Link to="/contact" className="btn btn-navy">Contact Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></Link>
+            <Link href="/contact" className="btn btn-navy">Contact Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></Link>
             <a href={`tel:${FIRM.phone}`} className="btn btn-white-o"><i className="fas fa-phone" /> Call Us</a>
           </div>
         </div>

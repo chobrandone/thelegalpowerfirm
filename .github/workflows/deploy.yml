@@ -27,17 +27,18 @@ jobs:
         working-directory: ./client
         run: npm ci
 
-      - name: Build React app
+      - name: Build Next.js static site
         working-directory: ./client
         run: npm run build
         env:
-          # Point to your deployed Node.js API (Railway, Render, etc.)
-          # Leave empty to use relative /api (only works if frontend & backend on same host)
-          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+          NEXT_TELEMETRY_DISABLED: '1'
+          # URL of your deployed Node.js API (Railway, Render, etc.), no trailing slash.
+          # Falls back to the older VITE_API_URL secret if that is what you already set.
+          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL || secrets.VITE_API_URL }}
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./client/dist
+          publish_dir: ./client/out
           cname: ''   # add your custom domain here if you have one, e.g. legalpowerfirm.cm

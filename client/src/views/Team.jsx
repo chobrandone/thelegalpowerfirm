@@ -1,11 +1,9 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
 import { TEAM } from '../data/team';
 
 export default function Team() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
   const [featured, ...associates] = TEAM;
 
   return (
@@ -49,7 +47,7 @@ export default function Team() {
                   </div>
                 ))}
               </div>
-              <Link to="/contact" className="btn btn-gold">
+              <Link href="/contact" className="btn btn-gold">
                 Consult with Him <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </Link>
             </Reveal>
@@ -91,7 +89,7 @@ export default function Team() {
           <h2>Work with Our Expert Legal Team</h2>
           <p>Schedule a confidential consultation and let us guide you through your legal challenges.</p>
           <div className="cta-actions">
-            <Link to="/contact" className="btn btn-navy">Book a Consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></Link>
+            <Link href="/contact" className="btn btn-navy">Book a Consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></Link>
             <a href="tel:+237653332269" className="btn btn-white-o"><i className="fas fa-phone" /> Call Now</a>
           </div>
         </div>

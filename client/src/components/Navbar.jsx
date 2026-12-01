@@ -1,5 +1,8 @@
+'use client';
+
 import { useState, useEffect } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { FIRM } from '../data/config';
 
 const links = [
@@ -14,6 +17,8 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen]         = useState(false);
+  const pathname = (usePathname() || '/').replace(/(.)\/$/, '$1');
+  const isActive = to => (to === '/' ? pathname === '/' : pathname.startsWith(to));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -45,24 +50,24 @@ export default function Navbar() {
       {/* Main bar */}
       <div className="header-main">
         <div className="container">
-          <Link to="/" className="logo" onClick={handleLinkClick}>
+          <Link href="/" className="logo" onClick={handleLinkClick}>
             <span className="logo-name">LEGAL <em>POWER</em> FIRM</span>
             <span className="logo-sub">Attorneys &amp; Counselors at Law</span>
           </Link>
 
           <nav className={`nav${open ? ' open' : ''}`} role="navigation">
             {links.map(({ to, label }) => (
-              <NavLink
+              <Link
                 key={to}
-                to={to}
-                end={to === '/'}
-                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+                href={to}
+                className={`nav-link${isActive(to) ? ' active' : ''}`}
+                aria-current={isActive(to) ? 'page' : undefined}
                 onClick={handleLinkClick}
               >
                 {label}
-              </NavLink>
+              </Link>
             ))}
-            <Link to="/contact" className="nav-cta" onClick={handleLinkClick}>
+            <Link href="/contact" className="nav-cta" onClick={handleLinkClick}>
               Free Consultation
             </Link>
           </nav>

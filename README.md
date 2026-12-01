@@ -1,6 +1,6 @@
-# LEGAL POWER FIRM — React Website
+# LEGAL POWER FIRM — Next.js Website
 
-Full-stack website built with **React + Vite** (frontend) and **Node.js + Express** (backend contact form API).
+Full-stack website built with **Next.js** (frontend, exported as static HTML) and **Node.js + Express** (backend contact form API).
 
 ---
 
@@ -8,14 +8,15 @@ Full-stack website built with **React + Vite** (frontend) and **Node.js + Expres
 
 ```
 legal-power-firm-react/
-├── client/          React + Vite frontend
+├── client/          Next.js frontend (App Router, static export)
 │   ├── src/
+│   │   ├── app/          Routes: /, /about, /services, /team, /faq, /contact (+ layout.jsx)
+│   │   ├── views/        Page content for each route
 │   │   ├── components/   Navbar, Footer, WhatsApp, Reveal, etc.
-│   │   ├── pages/        Home, About, Services, Team, FAQ, Contact
 │   │   ├── data/         config.js, services.js, faqs.js, team.js
 │   │   ├── hooks/        useReveal.js (scroll animations + counters)
 │   │   └── styles/       main.css
-│   └── vite.config.js
+│   └── next.config.mjs
 └── server/          Node.js Express API
     ├── index.js     Contact form → Nodemailer
     └── .env.example
@@ -48,7 +49,7 @@ cp .env.example .env
 ### 3 — Run both servers
 
 ```bash
-# Terminal 1 — Frontend (http://localhost:3000)
+# Terminal 1 — Frontend (http://localhost:3000/thelegalpowerfirm/)
 cd client && npm run dev
 
 # Terminal 2 — Backend (http://localhost:5000)
@@ -59,12 +60,14 @@ cd server && npm run dev
 
 ## Deploy to GitHub Pages (Free Live Link)
 
-### Step 1 — Update the repo name in vite.config.js
+### Step 1 — Update the repo name in next.config.mjs
 
 ```js
-// client/vite.config.js
-base: '/YOUR-REPO-NAME',   // must match your GitHub repository name
+// client/next.config.mjs
+basePath: '/YOUR-REPO-NAME',   // must match your GitHub repository name
 ```
+
+`npm run build` writes the static site to `client/out/`.
 
 ### Step 2 — Push to GitHub
 
@@ -105,7 +108,7 @@ The contact form needs the Node.js server running somewhere. Free options:
 
 Once deployed, add your backend URL as a GitHub Actions secret:
 - GitHub repo → **Settings** → **Secrets** → New secret
-- Name: `VITE_API_URL`
+- Name: `NEXT_PUBLIC_API_URL`
 - Value: `https://your-backend.railway.app` (no trailing slash)
 
 ---
@@ -130,7 +133,7 @@ export const FIRM = {
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18, React Router v6, Vite 5 |
+| Frontend | Next.js 15 (App Router, static export), React 19 |
 | Styling | Custom CSS (Playfair Display + Raleway) |
 | HTTP Client | Axios |
 | Backend | Node.js, Express 4 |

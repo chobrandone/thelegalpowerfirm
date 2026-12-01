@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
 
@@ -19,7 +18,6 @@ const industries = [
 ];
 
 export default function About() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
     <>
       <PageBanner title="About" highlight="Our Firm" />
@@ -126,8 +124,8 @@ export default function About() {
           <h2>Your Legal Partner Across Africa</h2>
           <p>Whether you&rsquo;re establishing a business, investing in Africa, or seeking expert legal guidance — we are ready.</p>
           <div className="cta-actions">
-            <Link to="/contact" className="btn btn-navy">Get in Touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></Link>
-            <Link to="/services" className="btn btn-white-o">Our Services</Link>
+            <Link href="/contact" className="btn btn-navy">Get in Touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></Link>
+            <Link href="/services" className="btn btn-white-o">Our Services</Link>
           </div>
         </div>
       </section>

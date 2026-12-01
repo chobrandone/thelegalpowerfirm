@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 export default function PageBanner({ title, highlight, crumb }) {
   return (
@@ -8,7 +8,7 @@ export default function PageBanner({ title, highlight, crumb }) {
           {title} {highlight && <span>{highlight}</span>}
         </h1>
         <div className="breadcrumb">
-          <Link to="/">Home</Link>
+          <Link href="/">Home</Link>
           <span className="bc-sep"><i className="fas fa-angle-right" /></span>
           <span>{crumb || highlight || title}</span>
         </div>

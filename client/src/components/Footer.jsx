@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { FIRM } from '../data/config';
 
 const quickLinks = [
@@ -20,7 +20,7 @@ export default function Footer() {
 
           {/* About column */}
           <div>
-            <Link to="/" className="logo">
+            <Link href="/" className="logo">
               <span className="logo-name">LEGAL <em>POWER</em> FIRM</span>
               <span className="logo-sub">Attorneys &amp; Counselors at Law</span>
             </Link>
@@ -41,7 +41,7 @@ export default function Footer() {
             <h4 className="ft-title">Quick Links</h4>
             <ul className="ft-links">
               {quickLinks.map(([to, label]) => (
-                <li key={to}><Link to={to}>{label}</Link></li>
+                <li key={to}><Link href={to}>{label}</Link></li>
               ))}
             </ul>
           </div>
@@ -51,7 +51,7 @@ export default function Footer() {
             <h4 className="ft-title">Practice Areas</h4>
             <ul className="ft-links">
               {practiceLinks.map(p => (
-                <li key={p}><Link to="/services">{p}</Link></li>
+                <li key={p}><Link href="/services">{p}</Link></li>
               ))}
             </ul>
           </div>

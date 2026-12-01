@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { HOME_SERVICES } from '../data/services';
 import { TEAM, TESTIMONIALS } from '../data/team';
@@ -66,7 +68,6 @@ function TestiSlider() {
 
 // ── Home page ─────────────────────────────────────────────────────────────────
 export default function Home() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <>
@@ -83,11 +84,11 @@ export default function Home() {
               institutions operating across Cameroon and 17 OHADA member nations in Africa.
             </p>
             <div className="hero-actions">
-              <Link to="/services" className="btn btn-gold">
+              <Link href="/services" className="btn btn-gold">
                 Our Practice Areas
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </Link>
-              <Link to="/contact" className="btn btn-white-o">Book Consultation</Link>
+              <Link href="/contact" className="btn btn-white-o">Book Consultation</Link>
             </div>
             <div className="hero-stats">
               {[['500','+','Cases Handled'],['17','','OHADA Nations'],['200','+','Clients Served'],['15','+','Years Experience']].map(([n, s, l]) => (
@@ -155,7 +156,7 @@ export default function Home() {
                 <div className="about-sig">
                   <div className="sig-avatar">AJ</div>
                   <div><div className="sig-name">Angoh Jacob Angoh</div><div className="sig-role">Senior Managing Partner</div></div>
-                  <Link to="/about" className="btn btn-gold" style={{ marginLeft: 'auto' }}>
+                  <Link href="/about" className="btn btn-gold" style={{ marginLeft: 'auto' }}>
                     Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </Link>
                 </div>
@@ -181,13 +182,13 @@ export default function Home() {
                   <div className="sc-icon"><i className={s.icon} /></div>
                   <div className="sc-title">{s.title}</div>
                   <p className="sc-desc">{s.desc}</p>
-                  <Link to="/services" className="sc-link">Learn more <i className="fas fa-arrow-right" /></Link>
+                  <Link href="/services" className="sc-link">Learn more <i className="fas fa-arrow-right" /></Link>
                 </div>
               </Reveal>
             ))}
           </div>
           <div style={{ textAlign: 'center', marginTop: '50px' }}>
-            <Link to="/services" className="btn btn-navy">
+            <Link href="/services" className="btn btn-navy">
               View All Practice Areas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </Link>
           </div>
@@ -241,7 +242,7 @@ export default function Home() {
                     <div key={ind} className="ind-tag">{ind}</div>
                   ))}
                 </div>
-                <Link to="/about" className="btn btn-gold" style={{ marginTop: '28px' }}>
+                <Link href="/about" className="btn btn-gold" style={{ marginTop: '28px' }}>
                   Our Full Story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </Link>
               </div>
@@ -281,7 +282,7 @@ export default function Home() {
             ))}
           </div>
           <div style={{ textAlign: 'center', marginTop: '45px' }}>
-            <Link to="/team" className="btn btn-navy">
+            <Link href="/team" className="btn btn-navy">
               Meet the Full Team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </Link>
           </div>
@@ -306,7 +307,7 @@ export default function Home() {
           <h2>Ready to Get Expert Legal Support?</h2>
           <p>Contact us today for a confidential consultation. Our team is ready to assist you across Cameroon and Africa.</p>
           <div className="cta-actions">
-            <Link to="/contact" className="btn btn-navy">
+            <Link href="/contact" className="btn btn-navy">
               Book a Consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </Link>
             <a href="tel:+237653332269" className="btn btn-white-o">
