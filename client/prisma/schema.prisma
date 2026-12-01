@@ -1,0 +1,124 @@
+// LEGAL POWER FIRM — database schema
+// Bilingual content is stored as paired *En / *Fr columns.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+/// Key/value firm settings (email, phone, address, socials…)
+model Setting {
+  key   String @id
+  value String
+}
+
+model Service {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  icon       String   @default("fas fa-balance-scale")
+  titleEn    String
+  titleFr    String
+  summaryEn  String
+  summaryFr  String
+  /// Long description; paragraphs separated by a blank line
+  bodyEn     String   @default("")
+  bodyFr     String   @default("")
+  /// Sub-services, one per line
+  itemsEn    String   @default("")
+  itemsFr    String   @default("")
+  featured   Boolean  @default(false)
+  published  Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model TeamMember {
+  id          String   @id @default(cuid())
+  name        String
+  initials    String
+  photoUrl    String   @default("")
+  email       String   @default("")
+  roleEn      String
+  roleFr      String
+  bioEn       String
+  bioFr       String
+  /// Comma-separated specialties
+  specialtiesEn String @default("")
+  specialtiesFr String @default("")
+  featured    Boolean  @default(false)
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+}
+
+model Faq {
+  id         String  @id @default(cuid())
+  /// "general" or "fees"
+  category   String  @default("general")
+  questionEn String
+  questionFr String
+  answerEn   String
+  answerFr   String
+  published  Boolean @default(true)
+  sortOrder  Int     @default(0)
+}
+
+model Testimonial {
+  id        String  @id @default(cuid())
+  name      String
+  initials  String
+  companyEn String
+  companyFr String
+  textEn    String
+  textFr    String
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
+}
+
+enum InquiryType {
+  CONTACT
+  CONSULTATION
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  SCHEDULED
+  CLOSED
+}
+
+/// Contact-form messages and consultation requests
+model Inquiry {
+  id            String        @id @default(cuid())
+  type          InquiryType
+  status        InquiryStatus @default(NEW)
+  firstName     String
+  lastName      String        @default("")
+  email         String
+  phone         String        @default("")
+  company       String        @default("")
+  service       String        @default("")
+  /// in-person | phone | video
+  meetingMode   String        @default("")
+  preferredDate DateTime?
+  preferredTime String        @default("")
+  message       String
+  locale        String        @default("en")
+  adminNotes    String        @default("")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}

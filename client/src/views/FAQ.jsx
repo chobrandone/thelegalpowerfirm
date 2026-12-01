@@ -1,98 +1,53 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import PageBanner from '../components/PageBanner';
-import { FAQS } from '../data/faqs';
-import { FIRM } from '../data/config';
+import PageBanner from '@/components/PageBanner';
+import FaqAccordion from '@/components/FaqAccordion';
+import CtaSection from '@/components/CtaSection';
+import Arrow from '@/components/Arrow';
+import { lp, tr } from '@/lib/i18n';
+import { telHref } from '@/lib/content';
 
-function FAQItem({ q, a, isOpen, onToggle }) {
-  return (
-    <div className={`faq-item${isOpen ? ' open' : ''}`}>
-      <div className="faq-q" onClick={onToggle} role="button" tabIndex={0} onKeyDown={e => e.key === 'Enter' && onToggle()}>
-        {q}
-        <div className="faq-ic"><i className="fas fa-plus" /></div>
+const Header = ({ tag, title }) => (
+  <div className="section-header">
+    <span className="section-tag">{tag}</span>
+    <h2 className="section-title">{title[0]} <span>{title[1]}</span></h2>
+    <div className="divider" />
+  </div>
+);
+
+export default function FAQ({ locale, d, faqs, settings }) {
+  const t = d.faq;
+  const toItem = (f) => ({ id: f.id, q: tr(f, 'question', locale), a: tr(f, 'answer', locale) });
+  const groups = [
+    { key: 'general', header: <Header tag={t.generalTag} title={t.generalTitle} />, items: faqs.filter((f) => f.category !== 'fees').map(toItem) },
+    { key: 'fees', header: <Header tag={t.feesTag} title={t.feesTitle} />, items: faqs.filter((f) => f.category === 'fees').map(toItem) },
+  ];
+
+  const contactCard = (
+    <div className="navy-card" style={{ marginTop: '30px' }}>
+      <h3>{t.stillTitle}</h3>
+      <p>{t.stillText}</p>
+      <div className="navy-card-links">
+        <a href={telHref(settings.phone)}><span><i className="fas fa-phone" /></span>{settings.phone}</a>
+        <a href={`mailto:${settings.email}`}><span><i className="fas fa-envelope" /></span>{settings.email}</a>
       </div>
-      <div className="faq-a">
-        <div className="faq-a-inner">{a}</div>
-      </div>
+      <Link href={lp(locale, '/contact')} className="btn btn-gold" style={{ width: '100%', justifyContent: 'center' }}>{t.sendMessage} <Arrow /></Link>
     </div>
   );
-}
-
-export default function FAQ() {
-  const [openIdx, setOpenIdx] = useState(0);
-
-  const toggle = (i) => setOpenIdx(prev => prev === i ? null : i);
-  const left  = FAQS.slice(0, 6);
-  const right = FAQS.slice(6);
 
   return (
     <>
-      <PageBanner title="Frequently Asked" highlight="Questions" crumb="FAQ" />
-
+      <PageBanner locale={locale} homeLabel={d.common.home} title={t.banner[0]} highlight={t.banner[1]} crumb={t.crumb} />
       <section className="section">
         <div className="container">
-          <div className="grid-2" style={{ gap: '80px', alignItems: 'start' }}>
-            {/* Left column */}
-            <div>
-              <div className="section-header">
-                <span className="section-tag">Got Questions?</span>
-                <h2 className="section-title">General <span>Questions</span></h2>
-                <div className="divider" />
-              </div>
-              {left.map((faq, i) => (
-                <FAQItem key={i} q={faq.q} a={faq.a} isOpen={openIdx === i} onToggle={() => toggle(i)} />
-              ))}
-            </div>
-
-            {/* Right column */}
-            <div>
-              <div className="section-header">
-                <span className="section-tag">Services &amp; Fees</span>
-                <h2 className="section-title">Services &amp; <span>Fees</span></h2>
-                <div className="divider" />
-              </div>
-              {right.map((faq, i) => {
-                const idx = i + 6;
-                return <FAQItem key={idx} q={faq.q} a={faq.a} isOpen={openIdx === idx} onToggle={() => toggle(idx)} />;
-              })}
-
-              {/* Contact card */}
-              <div style={{ background: 'var(--navy)', borderRadius: '4px', padding: '35px', marginTop: '30px' }}>
-                <h3 style={{ color: 'var(--white)', fontSize: '20px', marginBottom: '10px' }}>Still Have Questions?</h3>
-                <p style={{ fontSize: '13px', color: 'rgba(255,255,255,.6)', lineHeight: 1.75, marginBottom: '22px' }}>
-                  Our team is ready to answer any legal questions and provide the guidance you need.
-                </p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px' }}>
-                  <a href={`tel:${FIRM.phone}`} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '13px', color: 'rgba(255,255,255,.7)' }}>
-                    <span style={{ width: '34px', height: '34px', background: 'rgba(197,164,62,.15)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold)' }}><i className="fas fa-phone" /></span>
-                    {FIRM.phone}
-                  </a>
-                  <a href={`mailto:${FIRM.email}`} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '13px', color: 'rgba(255,255,255,.7)' }}>
-                    <span style={{ width: '34px', height: '34px', background: 'rgba(197,164,62,.15)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold)' }}><i className="fas fa-envelope" /></span>
-                    {FIRM.email}
-                  </a>
-                </div>
-                <Link href="/contact" className="btn btn-gold" style={{ width: '100%', justifyContent: 'center' }}>
-                  Send Us a Message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
-              </div>
-            </div>
-          </div>
+          <FaqAccordion groups={groups} footer={contactCard} />
         </div>
       </section>
-
-      <section className="cta-section">
-        <div className="container">
-          <h2>Didn&rsquo;t Find Your Answer?</h2>
-          <p>Contact our team directly for personalised legal guidance tailored to your specific situation.</p>
-          <div className="cta-actions">
-            <Link href="/contact" className="btn btn-navy">Contact Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></Link>
-            <a href={`tel:${FIRM.phone}`} className="btn btn-white-o"><i className="fas fa-phone" /> Call Us</a>
-          </div>
-        </div>
-      </section>
+      <CtaSection
+        title={t.ctaTitle}
+        text={t.ctaText}
+        primary={{ href: lp(locale, '/contact'), label: d.common.contactUs }}
+        secondary={{ href: telHref(settings.phone), label: d.common.callUs, icon: 'fas fa-phone', external: true }}
+      />
     </>
   );
 }

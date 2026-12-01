@@ -1,142 +1,88 @@
-# LEGAL POWER FIRM — Next.js Website
+# LEGAL POWER FIRM — Website
 
-Full-stack website built with **Next.js** (frontend, exported as static HTML) and **Node.js + Express** (backend contact form API).
+Bilingual (English / French), database-driven law-firm website with an admin dashboard.
 
----
-
-## Project Structure
-
-```
-legal-power-firm-react/
-├── client/          Next.js frontend (App Router, static export)
-│   ├── src/
-│   │   ├── app/          Routes: /, /about, /services, /team, /faq, /contact (+ layout.jsx)
-│   │   ├── views/        Page content for each route
-│   │   ├── components/   Navbar, Footer, WhatsApp, Reveal, etc.
-│   │   ├── data/         config.js, services.js, faqs.js, team.js
-│   │   ├── hooks/        useReveal.js (scroll animations + counters)
-│   │   └── styles/       main.css
-│   └── next.config.mjs
-└── server/          Node.js Express API
-    ├── index.js     Contact form → Nodemailer
-    └── .env.example
-```
+**Stack:** Next.js 15 (App Router) · React 19 · Prisma 6 · PostgreSQL · Nodemailer (optional)
 
 ---
 
-## Quick Start (Local Development)
+## What's included
 
-### 1 — Install dependencies
+| Area | Details |
+|---|---|
+| Public site | `/en/...` and `/fr/...` — Home, About, Practice areas, a page per practice area (incl. **Intellectual Property**), Team, FAQ, Contact, **Book a Consultation** |
+| Language | Visitors are sent to `/fr` or `/en` based on their browser; the 🌐 switch in the header keeps them on the same page and remembers the choice |
+| Forms | Contact form and consultation booking (date, time slot, in-person / phone / video). Saved to the database; optionally emailed to the firm |
+| Admin `/admin` | Requests inbox (status + internal notes), practice areas, team, FAQs, testimonials, firm contact settings, admin users — all content editable in both languages, live immediately |
+
+## Project structure
+
+```
+client/
+├── prisma/
+│   ├── schema.prisma     Database tables
+│   └── seed.mjs          Starting content (EN + FR) — safe to re-run
+├── src/
+│   ├── app/[locale]/     Public pages (en / fr)
+│   ├── app/admin/        Admin dashboard (login + panel)
+│   ├── views/            Page layouts
+│   ├── components/       Navbar, Footer, forms, admin UI…
+│   ├── i18n/en.js, fr.js Fixed interface text in each language
+│   ├── lib/              Database, auth, content loaders, server actions
+│   ├── middleware.js     Language redirect + admin protection
+│   └── styles/           main.css, v2.css (site), admin.css
+└── .env.example          Environment variables reference
+```
+
+---
+
+## Deploy on Vercel
+
+1. **Import the repository** at vercel.com → *Add New… → Project*.
+   Set **Root Directory** to `client`. Framework preset: Next.js (auto-detected).
+2. **Add a database:** in the project, open *Storage → Create Database → Prisma Postgres* (free tier) and connect it to the project. Vercel adds `DATABASE_URL` automatically.
+3. **Add environment variables** (*Settings → Environment Variables*):
+   - `AUTH_SECRET` — a long random string (see `.env.example` for a one-line generator)
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD` — the first admin login
+   - `SITE_URL` — e.g. `https://your-project.vercel.app`
+   - optional `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` for email notifications
+4. **Create the tables and starting content** — from your computer, with the production `DATABASE_URL` in `client/.env`:
+   ```bash
+   cd client
+   npm install
+   npx prisma db push
+   npm run db:seed
+   ```
+5. **Deploy** (or redeploy). Then sign in at `https://<your-site>/admin` with `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+
+## Deploy on Hostinger
+
+Requires a plan that runs **Node.js** (VPS, or a hosting plan with *Node.js apps*). Basic shared hosting can't run this site.
+
+- **Node.js app (hPanel):** point it at the `client` folder, Node 20+, build command `npm install && npm run build`, start command `npm start`. Add the same environment variables as above.
+- **VPS:** install Node 20+, clone the repo, `cd client && npm install && npm run build`, then run `npm start` under a process manager (e.g. `pm2 start npm --name lpf -- start`) behind Nginx.
+
+The database can stay on Prisma Postgres (just reuse the same `DATABASE_URL`), or use any PostgreSQL database.
+
+---
+
+## Local development
 
 ```bash
-# Frontend
 cd client
 npm install
-
-# Backend
-cd ../server
-npm install
+cp .env.example .env        # then fill in values
+npm run db:local            # optional: built-in local Postgres on port 5434 (keep running)
+npx prisma db push
+npm run db:seed
+npm run dev                 # http://localhost:3000
 ```
 
-### 2 — Configure the backend
+For the built-in local database use:
+`DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:5434/postgres?sslmode=disable&connection_limit=1&pgbouncer=true"`
 
-```bash
-cd server
-cp .env.example .env
-# Edit .env with your SMTP credentials (Gmail App Password recommended)
-```
+## Editing content
 
-### 3 — Run both servers
-
-```bash
-# Terminal 1 — Frontend (http://localhost:3000/thelegalpowerfirm/)
-cd client && npm run dev
-
-# Terminal 2 — Backend (http://localhost:5000)
-cd server && npm run dev
-```
-
----
-
-## Deploy to GitHub Pages (Free Live Link)
-
-### Step 1 — Update the repo name in next.config.mjs
-
-```js
-// client/next.config.mjs
-basePath: '/YOUR-REPO-NAME',   // must match your GitHub repository name
-```
-
-`npm run build` writes the static site to `client/out/`.
-
-### Step 2 — Push to GitHub
-
-```bash
-git init
-git add .
-git commit -m "Initial commit — LEGAL POWER FIRM website"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
-git push -u origin main
-```
-
-### Step 3 — Enable GitHub Pages
-
-1. Go to your repo on GitHub → **Settings** → **Pages**
-2. Set Source to **GitHub Actions**
-
-### Step 4 — Wait ~2 minutes
-
-GitHub Actions (`.github/workflows/deploy.yml`) automatically builds and deploys on every push to `main`.
-
-Your live link will be:
-```
-https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/
-```
-
----
-
-## Deploy the Node.js Backend (for live contact form)
-
-The contact form needs the Node.js server running somewhere. Free options:
-
-| Platform | Free tier | Setup |
-|---|---|---|
-| **Railway** | Yes | Connect GitHub repo, set env vars |
-| **Render** | Yes | Connect GitHub repo, set env vars |
-| **Fly.io** | Yes | `flyctl deploy` from server/ folder |
-
-Once deployed, add your backend URL as a GitHub Actions secret:
-- GitHub repo → **Settings** → **Secrets** → New secret
-- Name: `NEXT_PUBLIC_API_URL`
-- Value: `https://your-backend.railway.app` (no trailing slash)
-
----
-
-## Customise Firm Details
-
-Edit `client/src/data/config.js`:
-
-```js
-export const FIRM = {
-  email:    'info@legalpowerfirm.cm',
-  phone:    '+237 653 332 269',
-  whatsapp: '237653332269',
-  address:  'Yaoundé, Cameroon',
-  // ...social links
-};
-```
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | Next.js 15 (App Router, static export), React 19 |
-| Styling | Custom CSS (Playfair Display + Raleway) |
-| HTTP Client | Axios |
-| Backend | Node.js, Express 4 |
-| Email | Nodemailer |
-| CI/CD | GitHub Actions |
-| Hosting | GitHub Pages (frontend) |
+- **Practice areas, team, FAQs, testimonials, contact details:** in `/admin` — changes appear on the site immediately.
+- **Fixed page text** (hero, About story, section headings, form labels): `client/src/i18n/en.js` and `fr.js`.
+- **Adding a field to an admin form:** add the column in `prisma/schema.prisma`, run `npx prisma db push`, then add the field to `src/lib/admin/resources.js`.

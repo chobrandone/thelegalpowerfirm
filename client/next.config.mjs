@@ -1,12 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static HTML export so the site can be hosted on GitHub Pages (output goes to ./out)
-  output: 'export',
-  // Must match the GitHub repository name: https://<user>.github.io/thelegalpowerfirm/
-  basePath: '/thelegalpowerfirm',
-  // Emit about/index.html etc. so GitHub Pages serves /thelegalpowerfirm/about/ correctly
-  trailingSlash: true,
-  images: { unoptimized: true },
+  // Runs as a Node.js server: Vercel, or any host that supports Node.js (e.g. Hostinger VPS / Node.js apps).
+  images: { remotePatterns: [{ protocol: 'https', hostname: '**' }] },
+  poweredByHeader: false,
 };
 
 export default nextConfig;

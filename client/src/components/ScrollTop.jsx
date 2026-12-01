@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-export default function ScrollTop() {
+export default function ScrollTop({ label = 'Back to top' }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -14,7 +14,7 @@ export default function ScrollTop() {
   return (
     <button
       className={`scroll-top${visible ? ' show' : ''}`}
-      aria-label="Back to top"
+      aria-label={label}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     >
       <i className="fas fa-chevron-up" aria-hidden="true" />

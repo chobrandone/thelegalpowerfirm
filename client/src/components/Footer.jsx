@@ -1,74 +1,60 @@
 import Link from 'next/link';
-import { FIRM } from '../data/config';
+import { lp } from '@/lib/i18n';
 
-const quickLinks = [
-  ['/','Home'],['/about','About Us'],['/services','Practice Areas'],
-  ['/team','Our Team'],['/faq','FAQ'],['/contact','Contact'],
-];
+export default function Footer({ locale, t, tagline, settings, services }) {
+  const quickLinks = [
+    ['/', t.links.home], ['/about', t.links.about], ['/services', t.links.services],
+    ['/team', t.links.team], ['/faq', t.links.faq], ['/contact', t.links.contact],
+    ['/consultation', t.links.consultation],
+  ];
 
-const practiceLinks = [
-  'Corporate & Commercial Law','Mergers & Acquisitions',
-  'Real Estate & Property','Dispute Resolution',
-  'Labour & Employment','Maritime & Shipping',
-];
-
-export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-top">
-
-          {/* About column */}
           <div>
-            <Link href="/" className="logo">
+            <Link href={lp(locale)} className="logo">
               <span className="logo-name">LEGAL <em>POWER</em> FIRM</span>
-              <span className="logo-sub">Attorneys &amp; Counselors at Law</span>
+              <span className="logo-sub">{tagline}</span>
             </Link>
-            <p className="footer-desc">
-              Strategic, practical, and results-driven legal solutions for businesses,
-              institutions, investors, and individuals across Cameroon and Africa.
-            </p>
+            <p className="footer-desc">{t.desc}</p>
             <div className="ft-social">
-              <a href={FIRM.linkedin}  target="_blank" rel="noopener"><i className="fab fa-linkedin" /></a>
-              <a href={FIRM.twitter}   target="_blank" rel="noopener"><i className="fab fa-twitter" /></a>
-              <a href={FIRM.facebook}  target="_blank" rel="noopener"><i className="fab fa-facebook-f" /></a>
-              <a href={FIRM.instagram} target="_blank" rel="noopener"><i className="fab fa-instagram" /></a>
+              <a href={settings.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><i className="fab fa-linkedin" /></a>
+              <a href={settings.twitter} target="_blank" rel="noopener" aria-label="X / Twitter"><i className="fab fa-twitter" /></a>
+              <a href={settings.facebook} target="_blank" rel="noopener" aria-label="Facebook"><i className="fab fa-facebook-f" /></a>
+              <a href={settings.instagram} target="_blank" rel="noopener" aria-label="Instagram"><i className="fab fa-instagram" /></a>
             </div>
           </div>
 
-          {/* Quick links */}
           <div>
-            <h4 className="ft-title">Quick Links</h4>
+            <h4 className="ft-title">{t.quickLinks}</h4>
             <ul className="ft-links">
               {quickLinks.map(([to, label]) => (
-                <li key={to}><Link href={to}>{label}</Link></li>
+                <li key={to}><Link href={lp(locale, to)}>{label}</Link></li>
               ))}
             </ul>
           </div>
 
-          {/* Practice areas */}
           <div>
-            <h4 className="ft-title">Practice Areas</h4>
+            <h4 className="ft-title">{t.practiceAreas}</h4>
             <ul className="ft-links">
-              {practiceLinks.map(p => (
-                <li key={p}><Link href="/services">{p}</Link></li>
+              {services.map((s) => (
+                <li key={s.slug}><Link href={lp(locale, `/services/${s.slug}`)}>{s.title}</Link></li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h4 className="ft-title">Contact Us</h4>
-            <div className="ft-contact-item"><i className="fas fa-map-marker-alt ft-ci" /><span>{FIRM.address}</span></div>
-            <div className="ft-contact-item"><i className="fas fa-phone ft-ci" /><span>{FIRM.phone}</span></div>
-            <div className="ft-contact-item"><i className="fas fa-envelope ft-ci" /><span>{FIRM.email}</span></div>
-            <div className="ft-contact-item"><i className="fas fa-clock ft-ci" /><span>{FIRM.hours}</span></div>
+            <h4 className="ft-title">{t.contact}</h4>
+            <div className="ft-contact-item"><i className="fas fa-map-marker-alt ft-ci" /><span>{settings.address}</span></div>
+            <div className="ft-contact-item"><i className="fas fa-phone ft-ci" /><span>{settings.phone}</span></div>
+            <div className="ft-contact-item"><i className="fas fa-envelope ft-ci" /><span>{settings.email}</span></div>
+            <div className="ft-contact-item"><i className="fas fa-clock ft-ci" /><span>{settings.hours}</span></div>
           </div>
-
         </div>
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} LEGAL POWER FIRM. All rights reserved.</p>
-          <p>Excellence in Legal Practice &mdash; Cameroon &amp; Africa</p>
+          <p>&copy; {new Date().getFullYear()} LEGAL POWER FIRM. {t.rights}</p>
+          <p>{t.motto}</p>
         </div>
       </div>
     </footer>
