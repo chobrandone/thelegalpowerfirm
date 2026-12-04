@@ -13,6 +13,7 @@ export default async function PanelLayout({ children }) {
     { href: '/admin', label: 'Dashboard', icon: 'fas fa-chart-pie', exact: true },
     { href: '/admin/inquiries', label: 'Requests', icon: 'fas fa-inbox', badge: newCount || null },
     ...Object.entries(RESOURCES).map(([key, r]) => ({ href: `/admin/${key}`, label: r.label, icon: r.icon })),
+    { href: '/admin/content', label: 'Page text', icon: 'fas fa-pen-nib' },
     { href: '/admin/settings', label: 'Firm settings', icon: 'fas fa-cog' },
     { href: '/admin/users', label: 'Admin users', icon: 'fas fa-user-shield' },
   ];

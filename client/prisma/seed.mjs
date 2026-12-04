@@ -8,6 +8,7 @@
 
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import { createTeam } from './team-loader.mjs';
 
 const prisma = new PrismaClient();
 
@@ -86,50 +87,6 @@ const IP_DETAIL = {
   itemsFr: ['Dépôt de marques', 'Brevets', 'Dessins et modèles industriels', 'Modèles d’utilité', 'Noms commerciaux', 'Actions en nullité', 'Contentieux', 'Protection du droit d’auteur'].join('\n'),
 };
 
-// ── Team ────────────────────────────────────────────────────────────────────
-const TEAM = [
-  {
-    name: 'Angoh Jacob Angoh', initials: 'AJ', email: 'info@legalpowerfirm.cm', featured: true,
-    roleEn: 'Senior Managing Partner', roleFr: 'Associé gérant principal',
-    bioEn: [
-      'ANGOH JACOB ANGOH is the Founder and Senior Managing Partner of LEGAL POWER FIRM. He leads the firm’s legal and advisory practice with extensive expertise in OHADA business law, corporate transactions, and cross-border dispute resolution across Africa.',
-      'Under his leadership, LEGAL POWER FIRM has successfully handled complex multi-jurisdictional transactions, regulatory matters, and high-value disputes for clients across diverse sectors — from financial institutions and real estate developers to multinational corporations and government entities.',
-      'His bilingual capacity in English and French, combined with his deep understanding of both Common Law and Civil Law systems, positions him uniquely to advise clients on cross-border legal matters throughout the African continent.',
-    ].join('\n\n'),
-    bioFr: [
-      'ANGOH JACOB ANGOH est le fondateur et l’associé gérant principal de LEGAL POWER FIRM. Il dirige l’activité de conseil et de contentieux du cabinet grâce à une vaste expertise en droit des affaires OHADA, en transactions d’entreprise et en règlement des litiges transfrontaliers en Afrique.',
-      'Sous sa direction, LEGAL POWER FIRM a mené à bien des transactions multi-juridictionnelles complexes, des dossiers réglementaires et des litiges à forts enjeux pour des clients de secteurs variés — institutions financières, promoteurs immobiliers, multinationales et entités publiques.',
-      'Sa maîtrise de l’anglais et du français, alliée à sa connaissance approfondie des systèmes de Common Law et de droit civil, lui permet de conseiller ses clients sur les questions juridiques transfrontalières à travers tout le continent africain.',
-    ].join('\n\n'),
-    specialtiesEn: 'OHADA Law, Corporate Transactions, Dispute Resolution, Intellectual Property (OAPI), Real Estate Law, Regulatory Compliance',
-    specialtiesFr: 'Droit OHADA, Transactions d’entreprise, Règlement des litiges, Propriété intellectuelle (OAPI), Droit immobilier, Conformité réglementaire',
-  },
-  {
-    name: 'Senior Associate', initials: 'SA', email: 'info@legalpowerfirm.cm',
-    roleEn: 'Corporate & Commercial', roleFr: 'Droit des sociétés & commercial',
-    bioEn: 'Expertise in corporate governance, M&A transactions, and OHADA commercial law compliance for local and international clients.',
-    bioFr: 'Expertise en gouvernance d’entreprise, fusions-acquisitions et conformité au droit commercial OHADA pour des clients locaux et internationaux.',
-  },
-  {
-    name: 'Associate Counsel', initials: 'AC', email: 'info@legalpowerfirm.cm',
-    roleEn: 'Litigation & ADR', roleFr: 'Contentieux & modes alternatifs',
-    bioEn: 'Specialising in commercial disputes, arbitration proceedings, and enforcement of judgments in Cameroon and across OHADA jurisdictions.',
-    bioFr: 'Spécialisé dans les litiges commerciaux, les procédures d’arbitrage et l’exécution des décisions au Cameroun et dans l’espace OHADA.',
-  },
-  {
-    name: 'Legal Consultant', initials: 'LC', email: 'info@legalpowerfirm.cm',
-    roleEn: 'Real Estate & Property', roleFr: 'Immobilier & foncier',
-    bioEn: 'Advising on real estate transactions, property development projects, construction contracts, and land rights across Cameroon.',
-    bioFr: 'Conseil en transactions immobilières, projets de promotion, contrats de construction et droits fonciers au Cameroun.',
-  },
-  {
-    name: 'Junior Associate', initials: 'JA', email: 'info@legalpowerfirm.cm',
-    roleEn: 'Labour & Employment', roleFr: 'Droit du travail',
-    bioEn: 'Supporting employers and employees on workplace compliance, HR policy review, and employment dispute resolution in Cameroon.',
-    bioFr: 'Accompagnement des employeurs et salariés en matière de conformité sociale, de revue des politiques RH et de règlement des litiges du travail au Cameroun.',
-  },
-];
-
 // ── FAQs ────────────────────────────────────────────────────────────────────
 // [category, qEn, qFr, aEn, aFr]
 const FAQS = [
@@ -205,10 +162,7 @@ async function main() {
   }
 
   if ((await prisma.teamMember.count()) === 0) {
-    for (const [i, m] of TEAM.entries()) {
-      await prisma.teamMember.create({ data: { ...m, sortOrder: (i + 1) * 10 } });
-      created.team++;
-    }
+    created.team = await createTeam(prisma);
   }
 
   if ((await prisma.faq.count()) === 0) {

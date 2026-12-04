@@ -32,7 +32,7 @@ export default function Team({ locale, d, team, settings }) {
           {featured && (
             <div className="grid-2" style={{ gap: '60px', marginBottom: '60px' }}>
               <Reveal direction="left">
-                <div className="partner-visual" style={featured.photoUrl ? { backgroundImage: `linear-gradient(135deg,rgba(10,22,40,.35),rgba(30,48,96,.25)),url(${featured.photoUrl})` } : undefined}>
+                <div className="partner-visual" style={featured.photoUrl ? { backgroundImage: `linear-gradient(180deg,rgba(10,22,40,0) 60%,rgba(10,22,40,.35) 100%),url(${featured.photoUrl})`, backgroundPosition: 'center 18%' } : undefined}>
                   {!featured.photoUrl && (
                     <>
                       <div className="partner-visual-bg">{featured.initials}</div>
@@ -70,7 +70,7 @@ export default function Team({ locale, d, team, settings }) {
                       <div className="team-img">
                         <div className="team-initials-bg">{m.initials}</div>
                         {m.photoUrl
-                          ? <img className="team-photo" src={m.photoUrl} alt={m.name} />
+                          ? <img className="team-photo" src={m.photoUrl} alt={m.name} loading="lazy" />
                           : <div className="team-avatar" style={{ background: 'var(--navy-light)', color: 'var(--gold)' }}><i className="fas fa-user-tie" style={{ fontSize: '38px' }} /></div>}
                         {m.email && (
                           <div className="team-overlay">

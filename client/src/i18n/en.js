@@ -45,7 +45,7 @@ const en = {
       ['fas fa-chart-line', 'Commercial Focus', 'Commercially sound advice that creates value.'],
       ['fas fa-globe-africa', 'Cross-Border Capacity', 'Multi-jurisdictional expertise across Africa.'],
     ],
-    partnerRole: 'Senior Managing Partner',
+    partnerRole: 'Founder & CEO · Senior Managing Partner',
     servicesTag: 'Practice Areas', servicesTitle: ['Comprehensive', 'Legal Services'],
     servicesSub: 'Expert legal counsel across a wide spectrum of practice areas, serving clients throughout Cameroon and the African continent.',
     viewAll: 'View All Practice Areas',
@@ -77,7 +77,7 @@ const en = {
     storyTag: 'Our Story', storyTitle: ['Committed to', 'Legal Excellence', 'in Africa'],
     story: [
       'At LEGAL POWER FIRM, we are committed to delivering strategic, practical, and results-driven legal solutions tailored to the evolving needs of businesses, institutions, investors, and individuals operating in Cameroon and across Africa.',
-      'Founded by our Senior Managing Partner, ANGOH JACOB ANGOH, the firm has built a strong reputation for excellence in legal and advisory services, successfully handling complex transactions, regulatory matters, disputes, and multi-jurisdictional projects.',
+      'Founded by ANGOH JACOB ANGOH, our Founder & CEO and Senior Managing Partner, the firm has built a strong reputation for excellence in legal and advisory services, successfully handling complex transactions, regulatory matters, disputes, and multi-jurisdictional projects.',
       'Based in Cameroon, LEGAL POWER FIRM operates within the OHADA legal framework — the unified business law system governing 17 African countries — and the OAPI intellectual property system. Our unique bilingual and bi-jural competence allows us to effectively advise both local and international clients.',
     ],
     purposeTag: 'Our Purpose', purposeTitle: ['Vision &', 'Mission'],

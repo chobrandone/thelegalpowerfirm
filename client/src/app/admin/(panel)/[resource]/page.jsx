@@ -39,6 +39,7 @@ export default async function ResourceList({ params, searchParams }) {
                         {typeof row[f] === 'boolean' ? <YesNo value={row[f]} />
                           : i === 0 ? <Link href={`/admin/${key}/${row.id}`}><strong>{row[f]}</strong></Link>
                           : f === 'slug' ? <code>/services/{row[f]}</code>
+                          : f === 'photoUrl' ? (row[f] ? <img src={row[f]} alt="" className="ad-thumb" /> : <span className="ad-no">—</span>)
                           : String(row[f] ?? '')}
                       </td>
                     ))}

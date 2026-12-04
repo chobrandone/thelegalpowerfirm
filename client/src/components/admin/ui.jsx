@@ -25,6 +25,32 @@ function Input({ f, value }) {
   const id = `f-${f.name}`;
   const common = { id, name: f.name, required: f.required };
   let control;
+  if (f.type === 'image') {
+    return (
+      <div className="ad-field">
+        <label htmlFor={`${id}-file`}>{f.label}</label>
+        <div className="ad-image">
+          <div className="ad-image-preview">
+            {value ? <img src={value} alt="" /> : <i className="fas fa-user" aria-hidden="true" />}
+          </div>
+          <div className="ad-image-controls">
+            <input type="file" id={`${id}-file`} name={`${f.name}__file`} accept="image/jpeg,image/png,image/webp" />
+            <small>JPG, PNG or WebP, up to 4 MB. It is resized automatically.</small>
+            <details>
+              <summary>Or use an image link</summary>
+              <input id={id} name={f.name} type="text" defaultValue={value ?? ''} placeholder="https://…" />
+            </details>
+            {value && (
+              <label className="ad-check" htmlFor={`${id}-remove`}>
+                <input type="checkbox" id={`${id}-remove`} name={`${f.name}__remove`} /> Remove photo
+              </label>
+            )}
+          </div>
+        </div>
+        {f.help && <small>{f.help}</small>}
+      </div>
+    );
+  }
   if (f.type === 'textarea') control = <textarea {...common} rows={f.rows || 4} defaultValue={value ?? ''} />;
   else if (f.type === 'checkbox') {
     return (

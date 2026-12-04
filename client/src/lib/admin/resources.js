@@ -1,7 +1,7 @@
 // Admin-editable content types. One config drives the list page, the edit form
 // and the save action, so adding a field here is all that's needed.
 //
-// field.type: text (default) | textarea | checkbox | number | select | url
+// field.type: text (default) | textarea | checkbox | number | select | url | email | image (upload)
 // field.pair: renders the EN/FR fields side by side
 
 const order = { name: 'sortOrder', label: 'Display order', type: 'number', help: 'Lower numbers appear first.' };
@@ -33,11 +33,11 @@ export const RESOURCES = {
     singular: 'team member',
     icon: 'fas fa-user-tie',
     titleField: 'name',
-    columns: [['name', 'Name'], ['roleEn', 'Role'], ['featured', 'Lead partner'], ['published', 'Published'], ['sortOrder', 'Order']],
+    columns: [['name', 'Name'], ['photoUrl', 'Photo'], ['roleEn', 'Role'], ['featured', 'Lead partner'], ['published', 'Published'], ['sortOrder', 'Order']],
     fields: [
       { name: 'name', label: 'Full name', required: true },
       { pair: [{ name: 'initials', label: 'Initials', required: true, help: 'Shown when there is no photo.' }, { name: 'email', label: 'Email', type: 'email' }] },
-      { name: 'photoUrl', label: 'Photo URL', type: 'url', help: 'Optional. Link to a square photo (https://…).' },
+      { name: 'photoUrl', label: 'Photo', type: 'image', help: 'A portrait photo works best; the face is kept near the top.' },
       { pair: [{ name: 'roleEn', label: 'Role (English)', required: true }, { name: 'roleFr', label: 'Role (French)', required: true }] },
       { pair: [{ name: 'bioEn', label: 'Biography (English)', type: 'textarea', rows: 8, required: true, help: 'Separate paragraphs with a blank line. Cards show the first paragraph.' }, { name: 'bioFr', label: 'Biography (French)', type: 'textarea', rows: 8, required: true }] },
       { pair: [{ name: 'specialtiesEn', label: 'Specialties (English)', help: 'Comma-separated. Shown for the lead partner.' }, { name: 'specialtiesFr', label: 'Specialties (French)' }] },

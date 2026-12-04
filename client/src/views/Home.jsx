@@ -200,7 +200,7 @@ export default function Home({ locale, d, services, ipService, team, testimonial
                     <div className="team-img">
                       <div className="team-initials-bg">{m.initials}</div>
                       {m.photoUrl
-                        ? <img className="team-photo" src={m.photoUrl} alt={m.name} />
+                        ? <img className="team-photo" src={m.photoUrl} alt={m.name} loading="lazy" />
                         : (
                           <div className="team-avatar" style={m.featured ? {} : { background: 'var(--navy-light)', color: 'var(--gold)' }}>
                             {m.featured ? m.initials : <i className="fas fa-user-tie" style={{ fontSize: '38px' }} />}

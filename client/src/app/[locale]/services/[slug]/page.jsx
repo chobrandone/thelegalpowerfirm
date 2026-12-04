@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import ServiceDetail from '@/views/ServiceDetail';
-import { getDictionary, tr } from '@/lib/i18n';
+import { tr } from '@/lib/i18n';
+import { getDictionary } from '@/lib/dictionary';
 import { getService, getServices, getLocalizedSettings } from '@/lib/content';
 
 export async function generateMetadata({ params }) {
@@ -18,5 +19,5 @@ export default async function Page({ params }) {
   const { locale, slug } = await params;
   const [service, services, settings] = await Promise.all([getService(slug), getServices(), getLocalizedSettings(locale)]);
   if (!service) notFound();
-  return <ServiceDetail locale={locale} d={getDictionary(locale)} service={service} services={services} settings={settings} />;
+  return <ServiceDetail locale={locale} d={(await getDictionary(locale))} service={service} services={services} settings={settings} />;
 }

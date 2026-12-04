@@ -83,6 +83,7 @@ For the built-in local database use:
 
 ## Editing content
 
-- **Practice areas, team, FAQs, testimonials, contact details:** in `/admin` — changes appear on the site immediately.
-- **Fixed page text** (hero, About story, section headings, form labels): `client/src/i18n/en.js` and `fr.js`.
+- **Practice areas, team (with photo upload), FAQs, testimonials, contact details:** in `/admin` — changes appear on the site immediately. Uploaded photos are stored in the database and served from `/api/media/<id>`.
+- **Page text** (hero, About story, section headings, button and form labels): `/admin` → *Page text*, in English and French. The original wording lives in `client/src/i18n/en.js` / `fr.js`; admin edits override it, and clearing a box restores the original.
+- **Replacing the whole team in one go:** edit `client/prisma/team-data.mjs` and the photos in `client/prisma/team-photos/`, then run `node prisma/import-team.mjs` (dry run) and `node prisma/import-team.mjs --replace`.
 - **Adding a field to an admin form:** add the column in `prisma/schema.prisma`, run `npx prisma db push`, then add the field to `src/lib/admin/resources.js`.

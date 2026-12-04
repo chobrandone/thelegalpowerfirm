@@ -44,7 +44,7 @@ const fr = {
       ['fas fa-chart-line', 'Approche commerciale', 'Des conseils solides qui créent de la valeur.'],
       ['fas fa-globe-africa', 'Capacité transfrontalière', 'Une expertise multi-juridictionnelle en Afrique.'],
     ],
-    partnerRole: 'Associé gérant principal',
+    partnerRole: 'Fondateur & PDG · Associé gérant principal',
     servicesTag: 'Domaines d’expertise', servicesTitle: ['Des services', 'juridiques complets'],
     servicesSub: 'Un conseil juridique expert dans de nombreux domaines, au service de nos clients au Cameroun et sur tout le continent africain.',
     viewAll: 'Voir tous nos domaines',
@@ -76,7 +76,7 @@ const fr = {
     storyTag: 'Notre histoire', storyTitle: ['Engagés pour', 'l’excellence juridique', 'en Afrique'],
     story: [
       'LEGAL POWER FIRM s’engage à fournir des solutions juridiques stratégiques, pragmatiques et orientées résultats, adaptées aux besoins évolutifs des entreprises, institutions, investisseurs et particuliers au Cameroun et à travers l’Afrique.',
-      'Fondé par notre associé gérant principal, ANGOH JACOB ANGOH, le cabinet s’est forgé une solide réputation d’excellence en matière de conseil et de contentieux, en menant à bien des transactions complexes, des dossiers réglementaires, des litiges et des projets multi-juridictionnels.',
+      'Fondé par ANGOH JACOB ANGOH, notre fondateur, PDG et associé gérant principal, le cabinet s’est forgé une solide réputation d’excellence en matière de conseil et de contentieux, en menant à bien des transactions complexes, des dossiers réglementaires, des litiges et des projets multi-juridictionnels.',
       'Basé au Cameroun, LEGAL POWER FIRM exerce dans le cadre juridique de l’OHADA — le système de droit des affaires unifié de 17 pays africains — et du système de propriété intellectuelle de l’OAPI. Notre double compétence linguistique et juridique nous permet de conseiller efficacement nos clients locaux comme internationaux.',
     ],
     purposeTag: 'Notre raison d’être', purposeTitle: ['Vision &', 'Mission'],

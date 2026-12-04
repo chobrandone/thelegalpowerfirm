@@ -3,7 +3,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import ScrollTop from '@/components/ScrollTop';
-import { isLocale, getDictionary, tr } from '@/lib/i18n';
+import { isLocale, tr } from '@/lib/i18n';
+import { getDictionary } from '@/lib/dictionary';
 import { getLocalizedSettings, getServices, whatsappUrl } from '@/lib/content';
 import '@/styles/main.css';
 import '@/styles/v2.css';
@@ -14,7 +15,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-  const t = getDictionary(locale);
+  const t = (await getDictionary(locale));
   return {
     metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
     title: { default: t.meta.title, template: '%s | LEGAL POWER FIRM' },
@@ -30,7 +31,7 @@ export default async function LocaleLayout({ children, params }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const t = getDictionary(locale);
+  const t = (await getDictionary(locale));
   const [settings, services] = await Promise.all([getLocalizedSettings(locale), getServices()]);
   const serviceLinks = services.map((s) => ({ slug: s.slug, title: tr(s, 'title', locale) }));
   const footerServices = [...services].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 6)

@@ -1,10 +1,11 @@
 import Contact from '@/views/Contact';
-import { getDictionary, tr } from '@/lib/i18n';
+import { tr } from '@/lib/i18n';
+import { getDictionary } from '@/lib/dictionary';
 import { getServices, getLocalizedSettings } from '@/lib/content';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-  const t = getDictionary(locale).contact;
+  const t = (await getDictionary(locale)).contact;
   return { title: t.metaTitle, description: t.metaDesc, alternates: { languages: { en: '/en/contact', fr: '/fr/contact' } } };
 }
 
@@ -14,7 +15,7 @@ export default async function Page({ params }) {
   return (
     <Contact
       locale={locale}
-      d={getDictionary(locale)}
+      d={(await getDictionary(locale))}
       settings={settings}
       serviceTitles={services.map((s) => tr(s, 'title', locale))}
     />

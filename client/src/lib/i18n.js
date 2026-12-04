@@ -6,7 +6,17 @@ export const DEFAULT_LOCALE = 'en';
 export const LOCALE_COOKIE = 'NEXT_LOCALE';
 
 export const isLocale = (l) => LOCALES.includes(l);
-export const getDictionary = (locale) => (locale === 'fr' ? fr : en);
+/** The built-in UI text (see src/i18n). Use getDictionary from '@/lib/dictionary' on pages: it adds the admin's edits. */
+export const getBaseDictionary = (locale) => (locale === 'fr' ? fr : en);
+
+/** Flatten a dictionary into [{ path: 'home.heroTitle', value }] leaves (arrays use numeric keys). */
+export function flattenDictionary(obj, prefix = '', out = []) {
+  if (typeof obj === 'string' || typeof obj === 'number') out.push({ path: prefix, value: obj });
+  else if (obj && typeof obj === 'object') {
+    for (const [k, v] of Object.entries(obj)) flattenDictionary(v, prefix ? `${prefix}.${k}` : k, out);
+  }
+  return out;
+}
 
 /** Pick the localized column of a DB record, e.g. tr(service, 'title', 'fr') → service.titleFr */
 export function tr(record, field, locale) {

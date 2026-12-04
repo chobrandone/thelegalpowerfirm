@@ -143,3 +143,29 @@ button,input,select,textarea{font:inherit}
   .ad-dl>div{grid-template-columns:1fr;gap:2px}
   .ad-search input{min-width:0;flex:1}
 }
+
+/* Image upload field */
+.ad-image{display:flex;gap:18px;align-items:flex-start}
+.ad-image-preview{width:120px;height:150px;flex-shrink:0;border-radius:6px;border:1px solid var(--line);background:var(--gold-bg);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--gold);font-size:34px}
+.ad-image-preview img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.ad-image-controls{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ad-image-controls details summary{cursor:pointer;color:var(--muted);font-size:12.5px}
+.ad-image-controls details input{margin-top:8px}
+.ad-image-controls .ad-check{margin:4px 0 0}
+.ad-thumb{width:40px;height:48px;object-fit:cover;object-position:center 20%;border-radius:4px;display:block}
+
+/* Page text editor */
+.ad-sections{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.ad-section-card{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:#fff;text-decoration:none;color:var(--navy)}
+.ad-section-card:hover{border-color:var(--gold);box-shadow:0 4px 14px rgba(10,22,40,.06)}
+.ad-section-card strong{font-size:15px}
+.ad-section-card span{color:var(--muted);font-size:12.5px}
+.ad-section-card em{font-style:normal;color:var(--gold-d);font-size:12px;font-weight:700}
+.ad-text-group{border-top:1px solid var(--line);padding-top:18px;margin-top:6px}
+.ad-text-group h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--gold-d);margin-bottom:12px}
+.ad-text-row{margin-bottom:6px}
+.ad-text-row .ad-field{margin-bottom:10px}
+.ad-text-row .is-edited{border-color:var(--gold)!important;background:var(--gold-bg)!important}
+.ad-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.ad-tabs a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;text-decoration:none;font-size:12.5px;font-weight:700;color:var(--navy)}
+.ad-tabs a.active{background:var(--navy);color:#fff;border-color:var(--navy)}

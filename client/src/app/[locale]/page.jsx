@@ -1,5 +1,5 @@
 import Home from '@/views/Home';
-import { getDictionary } from '@/lib/i18n';
+import { getDictionary } from '@/lib/dictionary';
 import { getServices, getTeam, getTestimonials, getLocalizedSettings } from '@/lib/content';
 
 export default async function Page({ params }) {
@@ -10,7 +10,7 @@ export default async function Page({ params }) {
   return (
     <Home
       locale={locale}
-      d={getDictionary(locale)}
+      d={(await getDictionary(locale))}
       services={services}
       ipService={services.find((s) => s.slug === 'intellectual-property')}
       team={team}
