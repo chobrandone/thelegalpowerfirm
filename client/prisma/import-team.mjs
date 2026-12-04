@@ -5,7 +5,11 @@ import { PrismaClient } from '@prisma/client';
 import { TEAM } from './team-data.mjs';
 import { createTeam } from './team-loader.mjs';
 
-const prisma = new PrismaClient();
+// Allow slow networks (e.g. slow DNS) more time to connect.
+const url = process.env.DATABASE_URL || '';
+const prisma = url && !/connect_timeout=/.test(url)
+  ? new PrismaClient({ datasourceUrl: `${url}${url.includes('?') ? '&' : '?'}connect_timeout=60&pool_timeout=60` })
+  : new PrismaClient();
 const current = await prisma.teamMember.findMany({ orderBy: { sortOrder: 'asc' } });
 console.log(`Current team (${current.length}): ${current.map((m) => m.name).join(', ') || '—'}`);
 console.log(`New team (${TEAM.length}): ${TEAM.map((m) => m.name).join(', ')}`);
